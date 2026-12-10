@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qabas.candles | اجمعي الورود</title>
+<style>
+:root{--rose:#b85b78;--deep:#71384d}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(145deg,#fff8f5,#f8e7eb);color:#543744}
+.wrap{max-width:720px;margin:auto;padding:22px 16px 40px}header{text-align:center;padding:18px 10px}
+.brand{font-family:Georgia,serif;direction:ltr;font-size:clamp(30px,7vw,46px);font-weight:bold;color:var(--deep)}
+.tag{color:#8d6472;margin:8px 0 0}.panel{background:#fffdfc;border:1px solid #f0dce2;border-radius:24px;padding:20px;box-shadow:0 12px 35px #7a40501a;margin:14px 0}
+h1,h2{color:var(--deep);margin:0 0 12px}h1{font-size:25px}p{line-height:1.8;margin:8px 0}
+.prize{background:#fff4f6;border:1px dashed #d99aaa;border-radius:16px;padding:12px;text-align:center;margin:14px 0}
+button,.fb{border:0;border-radius:14px;background:var(--rose);color:white;padding:13px 20px;font-size:16px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#896273}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+#game{width:100%;height:350px;display:block;border-radius:18px;background:#fff0f4;border:1px solid #f0ccd7;touch-action:manipulation}
+.stats{display:flex;justify-content:space-between;gap:8px;margin:12px 0;font-weight:bold;color:#75475a}
+input{width:100%;padding:13px;border:1px solid #e4cbd3;border-radius:12px;font-size:16px;margin:6px 0 12px;background:white}
+label{display:block;font-weight:bold;margin-top:10px}.check{display:flex;gap:9px;align-items:flex-start;font-weight:normal;line-height:1.6}.check input{width:auto;margin-top:5px}
+.small{font-size:12px;color:#927b83}.hidden{display:none!important}.notice{background:#fff7e9;padding:12px;border-radius:12px;color:#765b2d;font-size:13px}
+#message{text-align:center;color:var(--deep);font-weight:bold;min-height:24px}
+footer{text-align:center;color:#967c85;font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">Qabas.candles</div><p class="tag">لمسة من الورد… وفرحة من القلب 🌷</p></header>
+<section class="panel" id="intro">
+<h1>🌸 اجمعي الورود واربحِي!</h1>
+<p>العبِي واجمعي أكبر عدد من الورود خلال فرصتين، وادخلي السحب على جائزة جميلة من متجرنا.</p>
+<div class="prize"><strong>🎁 الجائزة</strong><br>باقة ورد فاخرة مصنوعة من الشمع المعطّر</div>
+<p><strong>طريقة اللعب:</strong> اضغطي على الورود لالتقاطها، وتجنّبي الأشواك. لديكِ فرصتان، مدة كل فرصة 30 ثانية.</p>
+<div class="row"><button id="start">ابدئي اللعب</button><a class="fb" href="https://www.facebook.com/share/1ApcgZQdZn/" target="_blank" rel="noopener">تابعي صفحتنا على فيسبوك</a></div>
+</section>
+<section class="panel hidden" id="play">
+<div class="stats"><span id="attempt">الفرصة 1 من 2</span><span>النقاط: <b id="score">0</b></span><span>الوقت: <b id="time">30</b> ث</span></div>
+<canvas id="game" width="640" height="350" aria-label="لعبة جمع الورود"></canvas>
+<p class="small">المسي الورود لالتقاطها، وتجنّبي الأشواك.</p><div id="message"></div>
+<div class="row"><button id="again" class="secondary hidden">ابدئي الفرصة التالية</button></div>
+</section>
+<section class="panel hidden" id="signup">
+<h2>🌷 سجّلي لدخول السحب</h2><p>أدخلي بياناتك بعد إكمال فرصتي اللعب.</p>
+<form id="entry">
+<label for="name">الاسم الكامل</label><input id="name" required maxlength="80" autocomplete="name" placeholder="اكتبي اسمك">
+<label for="phone">رقم الهاتف</label><input id="phone" required inputmode="tel" maxlength="20" autocomplete="tel" placeholder="07XXXXXXXX">
+<label class="check"><input id="follow" type="checkbox" required> أتابع صفحة Qabas.candles على فيسبوك.</label>
+<label class="check"><input id="invite" type="checkbox" required> أدعو شخصين لمتابعة الصفحة.</label>
+<label class="check"><input id="consent" type="checkbox" required> أوافق على استخدام بياناتي للتواصل معي بخصوص المسابقة.</label>
+<button id="submit" type="submit">إرسال المشاركة</button>
+</form><div id="done" class="hidden"><h2>شكراً لمشاركتكِ! 💗</h2><p>وصلت مشاركتك بنجاح.</p></div>
+<div id="error" class="notice hidden"></div>
+</section>
+<section class="panel"><h2>شروط المسابقة</h2>
+<p>١. لكل مشاركة فرصتان للعب.<br>٢. متابعة صفحة Qabas.candles على فيسبوك.<br>٣. دعوة شخصين لمتابعة الصفحة.<br>٤. تسجيل الاسم ورقم الهاتف بعد اللعب.</p>
+<p class="notice">اللعبة لا تتحقق تلقائيًا من متابعة فيسبوك أو دعوة الأصدقاء؛ يتم الاعتماد على إقرار المشاركة. تُرسل بيانات التسجيل إلى قاعدة بيانات المتجر لغرض إدارة المسابقة والتواصل مع الفائز.</p>
+</section>
+<footer>Qabas.candles ©</footer>
+</div>
+<script>
+const SUPABASE_URL='https://bvdtnabytpoimthisgis.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_eMD32E1pNVX7SfHzWA5Jjw_mtOCQFn9';
+const intro=document.getElementById('intro'),play=document.getElementById('play'),signup=document.getElementById('signup');
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+let round=0,score=0,roundScore=0,seconds=30,timer=null,active=false,items=[],raf=null;
+const $=id=>document.getElementById(id);
+function flower(x,y,r){ctx.save();ctx.translate(x,y);for(let i=0;i<5;i++){ctx.rotate(Math.PI*2/5);ctx.beginPath();ctx.ellipse(0,-r*.55,r*.34,r*.58,0,0,Math.PI*2);ctx.fillStyle='#d96f91';ctx.fill();}ctx.beginPath();ctx.arc(0,0,r*.25,0,Math.PI*2);ctx.fillStyle='#f6ce78';ctx.fill();ctx.restore();}
+function thorn(x,y,r){ctx.fillStyle='#54866a';ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x-r*.65,y+r*.65);ctx.lineTo(x+r*.65,y+r*.65);ctx.closePath();ctx.fill();}
+function spawn(){items=[];for(let i=0;i<9;i++)items.push({x:35+Math.random()*570,y:35+Math.random()*275,r:17+Math.random()*5,type:Math.random()>.28?'flower':'thorn',hit:false});}
+function draw(){ctx.clearRect(0,0,640,350);ctx.fillStyle='#fff1f5';ctx.fillRect(0,0,640,350);for(const a of items){if(a.hit)continue;if(a.type==='flower')flower(a.x,a.y,a.r);else thorn(a.x,a.y,a.r);}if(active)raf=requestAnimationFrame(draw);}
+function beginRound(){round++;roundScore=0;seconds=30;active=true;$('attempt').textContent=`الفرصة ${round} من 2`;$('score').textContent=score;$('time').textContent=seconds;$('message').textContent='اجمعي الورود وتجنّبي الأشواك!';$('again').classList.add('hidden');spawn();draw();clearInterval(timer);timer=setInterval(()=>{seconds--;$('time').textContent=seconds;if(seconds<=0)endRound();},1000);}
+function endRound(){if(!active)return;active=false;clearInterval(timer);cancelAnimationFrame(raf);$('message').textContent=`انتهت الفرصة! جمعتي ${roundScore} وردة 🌷`;$('score').textContent=score;if(round<2)$('again').classList.remove('hidden');else setTimeout(()=>{play.classList.add('hidden');signup.classList.remove('hidden');},900);}
+function hit(x,y){if(!active)return;let target=items.find(a=>!a.hit&&Math.hypot(a.x-x,a.y-y)<a.r+12);if(!target)return;target.hit=true;if(target.type==='flower'){score++;roundScore++;$('score').textContent=score;$('message').textContent='أحسنتِ! وردة جديدة 🌸';}else $('message').textContent='انتبهي من الأشواك 🌵';}
+function pointerPos(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*640/r.width,y:(e.clientY-r.top)*350/r.height};}
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();const p=pointerPos(e);hit(p.x,p.y);});
+$('start').onclick=()=>{intro.classList.add('hidden');play.classList.remove('hidden');beginRound();};
+$('again').onclick=beginRound;
+$('entry').addEventListener('submit',async e=>{
+ e.preventDefault();$('error').classList.add('hidden');$('submit').disabled=true;$('submit').textContent='جارٍ إرسال المشاركة...';
+ const payload={name:$('name').value.trim(),phone:$('phone').value.trim(),score:score,invited_two:$('invite').checked,follows_page:$('follow').checked,consent:$('consent').checked};
+ try{
+  const response=await fetch(`${SUPABASE_URL}/rest/v1/participants`,{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':`Bearer ${SUPABASE_PUBLISHABLE_KEY}`,'Prefer':'return=minimal'},
+   body:JSON.stringify(payload)
+  });
+  if(!response.ok){let detail='';try{detail=await response.text()}catch{}throw new Error(detail||`HTTP ${response.status}`);}
+  $('entry').classList.add('hidden');$('done').classList.remove('hidden');
+ }catch(err){
+  $('error').textContent='لم نتمكن من إرسال المشاركة. تأكدي من الاتصال بالإنترنت، وإذا استمرت المشكلة أرسلي صورة الخطأ للدعم.';
+  $('error').classList.remove('hidden');$('submit').disabled=false;$('submit').textContent='إعادة إرسال المشاركة';
+ }
+});
+</script>
+</body></html>
